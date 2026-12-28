@@ -1,3 +1,6 @@
+import os
+import urllib.request
+
 import streamlit as st
 from PIL import Image, ImageDraw
 from ultralytics import YOLO
@@ -20,8 +23,12 @@ NAMES_ZH = {
     "rear-bumper-scratch": "後保桿刮痕", "roof-dent": "車頂凹陷",
 }
 
+WEIGHTS_URL = "https://github.com/j3121515888-cloud/car-damage-demo/releases/download/v1/best.pt"
+
 @st.cache_resource
 def load_model():
+    if not os.path.exists("best.pt"):
+        urllib.request.urlretrieve(WEIGHTS_URL, "best.pt")
     return YOLO("best.pt")
 
 model = load_model()
